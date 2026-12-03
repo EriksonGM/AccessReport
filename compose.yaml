@@ -1,0 +1,8 @@
+﻿services:
+  accessreport.api:
+    image: accessreport.api
+    build:
+      context: .
+      dockerfile: src/AccessReport.API/Dockerfile
+    ports:
+      - 6666:8080
