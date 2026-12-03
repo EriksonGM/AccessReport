@@ -1,6 +1,4 @@
-﻿using System.Net;
-using System.Net.Http.Headers;
-using DocxTemplater;
+﻿using DocxTemplater;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AccessReport.API.Controllers;
@@ -9,23 +7,17 @@ namespace AccessReport.API.Controllers;
 public class RenderController : Controller
 {
     [HttpPost("/render")]
-    public async Task<IActionResult> Resume([FromBody]ResumeViewModel vmodel, CancellationToken token = default)
+    public IActionResult Resume([FromBody] ResumeViewModel model)
     {
-        var guid = Guid.NewGuid();
-        
-        var path = Path.Combine(Directory.GetCurrentDirectory(), "Templates", "resume.docx");
-        
-        var template = DocxTemplate.Open(path);
-        
-        template.BindModel("ds", vmodel);
-        
-        //template.Save(guid.ToString());
-        
-        //return new OkObjectResult(guid);
-        
-        return File(template.AsStream(), "application/vnd.docx",$"{vmodel.Process.Code}.docx");
-        
-        //return new FileStreamResult(template.AsStream(), "application/vnd.ms-word");
+        const string contentType = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+        var path = Path.Combine(AppContext.BaseDirectory, "Templates", "resume.docx");
+
+        using var template = DocxTemplate.Open(path);
+        template.BindModel("ds", model);
+
+        using var document = new MemoryStream();
+        template.Save(document);
+        return File(document.ToArray(), contentType, $"{model.Process.Code}.docx");
     }
 }
 
@@ -56,17 +48,17 @@ public class CompanyData
 
 public class PersonData
 {
-    //public string PN { get; set; }
     public string Name { get; set; }
-    //public string DocType { get; set; }
-    //public string DocNumber { get; set; }
+    public string? PN { get; set; }
+    public string? DocType { get; set; }
+    public string? DocNumber { get; set; }
 }
 
 public class VehicleData
 {
-    //public string PN { get; set; }
     public string Brand { get; set; }
     public string Model { get; set; }
     public string Year { get; set; }
     public string LicencePlate { get; set; }
+    public string? PN { get; set; }
 }
