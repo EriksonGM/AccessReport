@@ -13,7 +13,7 @@ public class RenderController : Controller
     {
         var guid = Guid.NewGuid();
         
-        var path = Path.Combine(Directory.GetCurrentDirectory(), "templates", "resume.docx");
+        var path = Path.Combine(Directory.GetCurrentDirectory(), "Templates", "resume.docx");
         
         var template = DocxTemplate.Open(path);
         
