@@ -11,9 +11,9 @@ Content-Type: application/json
 
 {
   "Process" : {
-    "Number": "SONILS-19219EE8-260626",
-    "Date" : "25 Agosto 2026",
-    "Type" : "",
+    "Code": "SONILS-19219EE8-260626",
+    "CreatedAt" : "25 Agosto 2026",
+    "ProcessType" : "",
     "PO" :"LOADASDA==26",
     "Obs" : ""
   },
