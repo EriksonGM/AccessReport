@@ -7,7 +7,7 @@ EXPOSE 8081
 FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
-COPY ["src/AccessReport.API.csproj", "src/AccessReport.API/"]
+COPY ["src/AccessReport.API/AccessReport.API.csproj", "src/AccessReport.API/"]
 RUN dotnet restore "src/AccessReport.API/AccessReport.API.csproj"
 COPY . .
 WORKDIR "/src/src/AccessReport.API"
