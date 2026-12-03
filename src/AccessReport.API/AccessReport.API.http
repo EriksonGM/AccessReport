@@ -1,0 +1,75 @@
+@AccessReport.API_HostAddress = http://localhost:5088
+
+GET http://localhost:5088/openapi/v1.json
+Accept: application/json
+
+###
+
+POST http://localhost:5088/render
+Content-Type: application/json
+
+{
+  "Process" : {
+    "Number": "SONILS-19219EE8-260626",
+    "Date" : "25 Agosto 2026",
+    "Type" : "",
+    "PO" :"LOADASDA==26",
+    "Obs" : ""
+  },
+ 
+  "Company": {
+    "Name": "CERTILIFT -COMERCIO E SERVIÇOS LDA",
+    "Number": "100667",
+    "NIF": "5002012847",
+    "Address": "Bairro Patrice Lumumba, Zona 7 Nº S/N Luanda, Angola"
+  },
+  "People": [
+    {
+      "PN": "TEMP-P00001089",
+      "Name": "Erikson Melgarejo",
+      "DocType": "BI",
+      "DocNumber": "002500000LD000"
+    },
+    {
+      "PN": "TEMP-P00001089",
+      "Name": "Alione Antonio",
+      "DocType": "BI",
+      "DocNumber": "002500000LD000"
+    },
+    {
+      "PN": "TEMP-P00001089",
+      "Name": "Paulo Teixieira",
+      "DocType": "Passaporte",
+      "DocNumber": "PS00000000"
+    },
+    {
+      "PN": "TEMP-P00001089",
+      "Name": "Gelson Emiliano Correia",
+      "DocType": "Passaporte",
+      "DocNumber": "002500000LD000"
+    }
+  ],
+  "Vehicles": [
+    {
+      "PN": "TEMP-P00001089",
+      "Brand": "Toyota",
+      "Model" : "Hilux",
+      "Year": "2026",
+      "LicencePlate" : "LDA-00-01-AA"
+    },
+    {
+      "PN": "TEMP-P00001089",
+      "Brand": "Toyota",
+      "Model" : "Hilux",
+      "Year": "2026",
+      "LicencePlate" : "LDA-00-02-AA"
+    },
+    {
+      "PN": "TEMP-P00001089",
+      "Brand": "Toyota",
+      "Model" : "Hilux",
+      "Year": "2026",
+      "LicencePlate" : "LDA-00-03-AA"
+    }
+  ]
+}
