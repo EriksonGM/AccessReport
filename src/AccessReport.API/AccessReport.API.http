@@ -5,8 +5,8 @@ Accept: application/json
 
 ###
 
-####POST http://localhost:5088/render
-POST http://192.168.20.16:6666/render
+POST http://localhost:5088/render
+##POST http://192.168.20.16:6666/render
 Content-Type: application/json
 
 {
@@ -26,47 +26,32 @@ Content-Type: application/json
   },
   "People": [
     {
-      "PN": "TEMP-P00001089",
-      "Name": "Erikson Melgarejo",
-      "DocType": "BI",
-      "DocNumber": "002500000LD000"
+      "Name": "Erikson Melgarejo"
     },
     {
-      "PN": "TEMP-P00001089",
-      "Name": "Alione Antonio",
-      "DocType": "BI",
-      "DocNumber": "002500000LD000"
+      "Name": "Alione Antonio"
     },
     {
-      "PN": "TEMP-P00001089",
-      "Name": "Paulo Teixieira",
-      "DocType": "Passaporte",
-      "DocNumber": "PS00000000"
+      "Name": "Paulo Teixieira"
     },
     {
-      "PN": "TEMP-P00001089",
-      "Name": "Gelson Emiliano Correia",
-      "DocType": "Passaporte",
-      "DocNumber": "002500000LD000"
+      "Name": "Gelson Emiliano Correia"
     }
   ],
   "Vehicles": [
     {
-      "PN": "TEMP-P00001089",
       "Brand": "Toyota",
       "Model" : "Hilux",
       "Year": "2026",
       "LicencePlate" : "LDA-00-01-AA"
     },
     {
-      "PN": "TEMP-P00001089",
       "Brand": "Toyota",
       "Model" : "Hilux",
       "Year": "2026",
       "LicencePlate" : "LDA-00-02-AA"
     },
     {
-      "PN": "TEMP-P00001089",
       "Brand": "Toyota",
       "Model" : "Hilux",
       "Year": "2026",

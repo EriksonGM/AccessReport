@@ -14,6 +14,8 @@ public class RenderController : Controller
 
         using var template = DocxTemplate.Open(path);
         template.BindModel("ds", model);
+        template.BindModel("hasPeople", model.People is { Count: > 0 });
+        template.BindModel("hasVehicles", model.Vehicles is { Count: > 0 });
 
         using var document = new MemoryStream();
         template.Save(document);
@@ -25,8 +27,8 @@ public class ResumeViewModel
 {
     public ProcessData Process { get; set; }
     public CompanyData Company { get; set; }
-    public List<PersonData> People { get; set; } = [];
-    public List<VehicleData> Vehicles { get; set; } = [];
+    public List<PersonData>? People { get; set; } = [];
+    public List<VehicleData>? Vehicles { get; set; } = [];
 }
 
 public class ProcessData
@@ -49,9 +51,6 @@ public class CompanyData
 public class PersonData
 {
     public string Name { get; set; }
-    public string? PN { get; set; }
-    public string? DocType { get; set; }
-    public string? DocNumber { get; set; }
 }
 
 public class VehicleData
@@ -60,5 +59,4 @@ public class VehicleData
     public string Model { get; set; }
     public string Year { get; set; }
     public string LicencePlate { get; set; }
-    public string? PN { get; set; }
 }
