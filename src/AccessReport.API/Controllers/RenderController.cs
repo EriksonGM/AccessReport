@@ -23,7 +23,7 @@ public class RenderController : Controller
         
         //return new OkObjectResult(guid);
         
-        return File(template.AsStream(), "application/vnd.docx",$"{vmodel.Process.Number}.docx");
+        return File(template.AsStream(), "application/vnd.docx",$"{vmodel.Process.Code}.docx");
         
         //return new FileStreamResult(template.AsStream(), "application/vnd.ms-word");
     }
@@ -39,9 +39,9 @@ public class ResumeViewModel
 
 public class ProcessData
 {
-    public string Number { get; set; }
-    public string Date { get; set; }
-    public string Type { get; set; }
+    public string Code { get; set; }
+    public string CreatedAt { get; set; }
+    public string ProcessType { get; set; }
     public string PO { get; set; } = "";
     public string Obs { get; set; } = "";
 }
