@@ -56,15 +56,15 @@ public class CompanyData
 
 public class PersonData
 {
-    public string PN { get; set; }
+    //public string PN { get; set; }
     public string Name { get; set; }
-    public string DocType { get; set; }
-    public string DocNumber { get; set; }
+    //public string DocType { get; set; }
+    //public string DocNumber { get; set; }
 }
 
 public class VehicleData
 {
-    public string PN { get; set; }
+    //public string PN { get; set; }
     public string Brand { get; set; }
     public string Model { get; set; }
     public string Year { get; set; }
